@@ -1,9 +1,10 @@
 #include<8052.h>
-#include"Led1602.h"
+#include"Led1602_test.h"
 
 void main() {
-    Delay_ms(100);
-    LED1602_Init();
-    LED1602_SetCursor(0, 0);
-    LED1602_Write_date('A'); //error
+    P2_0=0;
+    P2_1=1;
+    LCD_Init();
+    LCD_ShowString(1,1,"HELLO");
+    while(1);
 }
