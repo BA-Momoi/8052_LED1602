@@ -12,13 +12,15 @@
   * @param  无
   * @retval 无
   */
-void LCD_Delay(){    //@11.0592MHZ
-    unsigned int i,j;
+void LCD_Delay(int ms){
+	while(ms--){
+	unsigned int i,j;
         i = 15;
         j = 90;
         do{
             while(--j);
         }while(--i);
+	}
 }
 
 /**
@@ -32,9 +34,9 @@ void LCD_WriteCommand(unsigned char Command)
 	LCD_RW=0;
 	LCD_DataPort=Command;
 	LCD_EN=1;
-	LCD_Delay();
+	LCD_Delay(20);
 	LCD_EN=0;
-	LCD_Delay();
+	LCD_Delay(20);
 }
 
 /**
@@ -48,9 +50,9 @@ void LCD_WriteData(unsigned char Data)
 	LCD_RW=0;
 	LCD_DataPort=Data;
 	LCD_EN=1;
-	LCD_Delay();
+	LCD_Delay(20);
 	LCD_EN=0;
-	LCD_Delay();
+	LCD_Delay(20);
 }
 
 /**
